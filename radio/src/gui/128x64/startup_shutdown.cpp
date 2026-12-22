@@ -39,12 +39,16 @@ constexpr uint8_t steps = NUM_FUNCTIONS_SWITCHES - 2; //Exclude SA and SD
 constexpr uint8_t steps = NUM_FUNCTIONS_SWITCHES;
 #endif
 
+const unsigned char bmp_fpv_startup[] = {
+#include "fpv_startup.lbm"
+};
+
 void drawStartupAnimation(uint32_t duration, uint32_t totalDuration)
 {
   if (totalDuration == 0)
     return;
 
-  uint8_t index = limit<uint8_t>(0, duration / (totalDuration / 5), 4);
+  uint8_t index = limit<uint8_t>(0, (uint64_t(duration) * 6) / totalDuration, 5);
 
   lcdRefreshWait();
   lcdClear();
@@ -69,11 +73,18 @@ void drawStartupAnimation(uint32_t duration, uint32_t totalDuration)
   }
 #endif
 
-  for (uint8_t i = 0; i < 4; i++) {
-    if (index > i) {
-      lcdDrawFilledRect(LCD_W / 2 - 18 + 10 * i, LCD_H / 2 - 3, 6, 6, SOLID, 0);
-    }
+  lcdDraw1bitBitmap(0, 0, bmp_fpv_startup, 0);
+
+for (uint8_t i = 0; i < 5; i++) {
+  uint8_t x = 41 + 10 * i;
+
+  if (index > i) {
+    lcdDrawFilledRect(x, 57, 6, 6, SOLID, 0);
   }
+  else {
+    lcdDrawRect(x, 57, 6, 6, SOLID, 0);
+  }
+}
 
   lcdRefresh();
   lcdRefreshWait();
