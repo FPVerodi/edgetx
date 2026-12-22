@@ -1,0 +1,34 @@
+name: FPVerodi Pocket Firmware
+
+on:
+  push:
+    branches:
+      - FPVerodi-custom
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/edgetx/edgetx-dev:2.12
+      volumes:
+        - ${{ github.workspace }}:/src
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Build Pocket
+        env:
+          FLAVOR: pocket
+          CMAKE_BUILD_PARALLEL_LEVEL: 4
+        run: ./tools/build-gh.sh
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v7
+        with:
+          name: FPVerodi-Pocket
+          path: "*.bin"
+          if-no-files-found: error
