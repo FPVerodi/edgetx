@@ -134,9 +134,7 @@ void drawSleepBitmap()
 {
   lcdRefreshWait();
   lcdClear();
-
-  lcdDraw1bitBitmap((LCD_W - SLEEP_BITMAP_WIDTH) / 2,
-                    (LCD_H - SLEEP_BITMAP_HEIGHT) / 2, bmp_sleep, 0);
+  lcdDraw1bitBitmap(0, 0, bmp_fpv_shutdown, 0);
 
   lcdRefresh();
   lcdRefreshWait();
