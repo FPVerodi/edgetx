@@ -42,7 +42,9 @@ constexpr uint8_t steps = NUM_FUNCTIONS_SWITCHES;
 const unsigned char bmp_fpv_startup[] = {
 #include "fpv_startup.lbm"
 };
-
+const unsigned char bmp_fpv_shutdown[] = {
+#include "fpv_shutdown.lbm"
+};
 void drawStartupAnimation(uint32_t duration, uint32_t totalDuration)
 {
   if (totalDuration == 0)
@@ -85,7 +87,6 @@ void drawShutdownAnimation(uint32_t duration, uint32_t totalDuration,
   if (totalDuration == 0)
     return;
 
-  uint8_t index = limit<uint8_t>(0, duration / (totalDuration / 5), 4);
 
   lcdRefreshWait();
   lcdClear();
@@ -118,11 +119,9 @@ void drawShutdownAnimation(uint32_t duration, uint32_t totalDuration,
   }
 #endif
 
-  for (uint8_t i = 0; i < 4; i++) {
-    if (4 - index > i) {
-      lcdDrawFilledRect(LCD_W / 2 - 18 + 10 * i, LCD_H / 2 - 3, 6, 6, SOLID, 0);
-    }
-  }
+  if (!message) {
+  lcdDraw1bitBitmap(0, 0, bmp_fpv_shutdown, 0);
+}
   if (message) {
     lcdDrawText((LCD_W - getTextWidth(message)) / 2, LCD_H-2*FH, message);
   }
