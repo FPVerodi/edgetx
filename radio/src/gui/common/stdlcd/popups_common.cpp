@@ -213,7 +213,19 @@ void runPopupWarning(event_t event)
 void showAlertBox(const char * title, const char * text, const char * action , uint8_t sound)
 {
   cancelSplash();
-  drawAlertBox(title, text, action);
+  #if LCD_W == 128 && LCD_H == 64
+  if (title == STR_THROTTLE_UPPERCASE) {
+    static const unsigned char bmp_fpv_throttle[] = {
+#include "fpv_throttle.lbm"
+    };
+    lcdClear();
+    lcdDraw1bitBitmap(0, 0, bmp_fpv_throttle, 0);
+  }
+  else
+#endif
+  {
+    drawAlertBox(title, text, action);
+  }
   AUDIO_ERROR_MESSAGE(sound);
   lcdRefresh();
   lcdSetContrast();
