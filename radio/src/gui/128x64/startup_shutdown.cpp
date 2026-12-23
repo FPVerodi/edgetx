@@ -39,9 +39,7 @@ constexpr uint8_t steps = NUM_FUNCTIONS_SWITCHES - 2; //Exclude SA and SD
 constexpr uint8_t steps = NUM_FUNCTIONS_SWITCHES;
 #endif
 
-const unsigned char bmp_fpv_startup[] = {
-#include "fpv_startup.lbm"
-};
+extern const unsigned char splashdata[];
 const unsigned char bmp_fpv_shutdown[] = {
 #include "fpv_shutdown.lbm"
 };
@@ -74,7 +72,7 @@ void drawStartupAnimation(uint32_t duration, uint32_t totalDuration)
   }
 #endif
 
-  lcdDraw1bitBitmap(0, 0, bmp_fpv_startup, 0);
+  lcdDraw1bitBitmap(0, 0, splashdata + 4, 0);
 
 
   lcdRefresh();

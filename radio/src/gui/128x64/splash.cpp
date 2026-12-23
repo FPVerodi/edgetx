@@ -21,7 +21,7 @@
 
 #include "edgetx.h"
 
-const unsigned char splashdata[]  = {
+extern const unsigned char splashdata[] = {
   'S','P','S',0,
   #include "bitmaps/128x64/splash.lbm"
   'S','P','E',0 };
